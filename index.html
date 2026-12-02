@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semantics &amp; Pragmatics Study Guide</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#5f6670;--line:#dcd8cf;--ex:#fbf7ec;
+--c9:#2563eb;--c10:#0d9488;--c11:#c2410c;--c27:#7c3aed;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1e2126;--ink:#e8e8e6;--mut:#a3a9b2;--line:#363b43;--ex:#252219;
+--c9:#6ea0ff;--c10:#3fd0c0;--c11:#ff9a62;--c27:#b79cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1e2126;--ink:#e8e8e6;--mut:#a3a9b2;--line:#363b43;--ex:#252219;--c9:#6ea0ff;--c10:#3fd0c0;--c11:#ff9a62;--c27:#b79cff;color-scheme:dark}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+header{padding:28px 0 8px}
+h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+nav a{padding:6px 12px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);text-decoration:none;font-weight:600;font-size:.9rem}
+nav a:hover{background:var(--c);color:var(--bg)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:.92rem}
+.map b{color:var(--ink)}
+.unit{margin-top:36px}
+.uh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:14px}
+.uh span.n{background:var(--c);color:var(--bg);padding:2px 10px;border-radius:6px;font-weight:700}
+.uh h2{margin:0;font-size:1.35rem}.uh small{color:var(--mut);margin-left:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k{border-left:5px solid var(--c)}
+.e{background:var(--ex);border-style:dashed}
+.card h3{margin:0 0 8px;font-size:1.02rem;color:var(--c)}
+.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px;font-weight:700}
+ul,ol{margin:6px 0 6px 1.1em;padding:0}li{margin:3px 0}
+b{font-weight:650}
+.def{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:8px;padding:6px 10px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}
+td,th{border:1px solid var(--line);padding:4px 7px;text-align:left}th{background:color-mix(in srgb,var(--c) 12%,transparent)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:650;color:var(--c)}
+details>div{margin-top:6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent);font-size:.92rem}
+em.x{color:var(--mut);font-style:normal}
+@media (max-width:760px){.row{grid-template-columns:1fr}.uh small{margin-left:0}}
+@media print{nav{display:none}details>div{display:block}.row{break-inside:avoid}}
+
+nav{gap:6px}.tab{font:inherit;font-weight:650;padding:7px 14px;border-radius:99px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.tab.on{background:var(--c);color:var(--bg)}.tab small{margin-left:6px;opacity:.85;font-weight:500}
+.seg{display:flex;gap:8px;margin:0 0 14px}.seg button{flex:1;font:inherit;font-weight:650;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c)}
+.road{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;font-size:.85rem;color:var(--mut)}
+.road a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px}.road a b{color:var(--c)}
+.card{margin-bottom:14px}.lnk{font:inherit;font-size:.85rem;font-weight:650;color:var(--c);background:none;border:0;cursor:pointer;padding:6px 0 0}
+.topic h3{font-size:1.1rem;margin:22px 0 10px;color:var(--c);border-bottom:2px solid var(--line);padding-bottom:4px}.topic h3 .lnk{float:right;padding:0}
+.q{font-size:.95rem}textarea{width:100%;margin-top:10px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;resize:vertical;min-height:80px}
+textarea:focus{outline:2px solid var(--c);border-color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:99px;padding:3px 11px;font-size:.88rem}
+.note{color:var(--mut);font-size:.9rem;margin:0 0 10px}
+.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:4;background:var(--bg);gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+.tools button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.tools #st{margin-right:auto}
+@media print{.tools,.seg,.road{display:none}textarea{min-height:120px}}
+
+:root{--p1:#2563eb;--p2:#0d9488;--p3:#c2410c;--p4:#7c3aed;--p5:#be185d;--p6:#4d7c0f;--p7:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p1:#6ea0ff;--p2:#3fd0c0;--p3:#ff9a62;--p4:#b79cff;--p5:#ff7eb6;--p6:#a3d65c;--p7:#ffb84d}}
+:root[data-theme="dark"]{--p1:#6ea0ff;--p2:#3fd0c0;--p3:#ff9a62;--p4:#b79cff;--p5:#ff7eb6;--p6:#a3d65c;--p7:#ffb84d}
+.tab{padding:6px 11px;font-size:.88rem}
+
+/* ===== Exercises page redesign ===== */
+.sum{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.sum .big{display:flex;align-items:baseline;gap:8px}
+.sum .big b{font-size:2.3rem;line-height:1;color:var(--c);font-variant-numeric:tabular-nums;font-weight:750}
+.sum .big span{color:var(--mut)}
+.bar{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,transparent);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:inherit;transition:width .4s ease}
+.sum .bar{height:10px}
+.sum .hint{grid-column:1/-1;margin:0;color:var(--mut);font-size:.9rem}
+.jump{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.jump a{display:inline-flex;gap:7px;align-items:center;font-size:.86rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 11px 3px 4px}
+.jump a b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--bg);font-size:.75rem}
+.jump a:hover{border-color:var(--c)}
+
+.topic{margin:0 0 16px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--c) 5%,var(--bg))}
+.topic>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;color:var(--ink)}
+.topic>summary::-webkit-details-marker{display:none}
+.topic>summary:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:18px}
+.tn{flex:none;width:32px;height:32px;border-radius:10px;background:var(--c);color:var(--bg);display:grid;place-items:center;font-weight:750}
+.tt{flex:1;min-width:0;font-size:1.1rem;font-weight:700}
+.tp{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
+.tp .bar{width:90px}
+.tp .cnt{font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink)}
+.topic.all .cnt{color:var(--c)}
+.topic .lnk{padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.8rem;float:none}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}
+.topic[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
+.topic>.exs{display:grid;gap:14px;margin:0;padding:6px 14px 16px;background:none;border-radius:0;font-size:1rem}
+
+.ex{display:grid;grid-template-columns:42px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin:0;transition:border-color .25s}
+.ex.done{border-color:color-mix(in srgb,var(--c) 50%,var(--line))}
+.num{width:36px;height:36px;border-radius:50%;border:2px solid var(--c);color:var(--c);background:var(--card);display:grid;place-items:center;font-weight:750;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+.num .ck{display:none;font-size:1.05rem;line-height:1}
+.ex.done .num{background:var(--c);color:var(--bg)}
+.ex.done .num .nn{display:none}.ex.done .num .ck{display:block}
+.exb{min-width:0}
+.eh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;min-height:36px}
+.eh h4{margin:0;font-size:1.12rem;line-height:1.3}
+.chip{font-size:.76rem;font-weight:650;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.chip.bk,.chip.pr{background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.chip.sg{border:1.5px solid var(--line);color:var(--mut)}
+.pg{font-size:.82rem;color:var(--mut)}
+.pr{margin:0 0 12px;line-height:1.65}
+.pr.after{margin:12px 0 12px}
+.its{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
+.its>li{display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 12px 9px 9px;border-radius:12px;background:color-mix(in srgb,var(--c) 6%,var(--card));border:1px solid color-mix(in srgb,var(--c) 15%,var(--line))}
+.its>li.gh{grid-column:1/-1;display:block;background:none;border:0;border-bottom:2px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:0;padding:8px 2px 4px;margin-top:6px;font-weight:650}
+.mk{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--c);color:var(--bg);font-size:.8rem;font-weight:700;display:grid;place-items:center;margin-top:.5px}
+.it{flex:1;min-width:0;line-height:1.55}
+.subl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.subl li{display:flex;gap:8px;align-items:flex-start;margin:0;padding:0}
+.subl .mk{min-width:22px;height:22px;font-size:.72rem;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.u{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;background:color-mix(in srgb,var(--c) 11%,transparent);padding:0 .3em;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ans{display:block}
+.ans>span{display:block;font-size:.85rem;font-weight:650;color:var(--mut);margin-bottom:5px}
+.ans textarea{margin:0;min-height:76px;border-radius:10px;background:var(--bg);overflow:hidden}
+.ans textarea:focus{background:var(--card)}
+@media (max-width:640px){
+ .ex{display:block;position:relative;padding:22px 14px 14px}
+ .num{position:absolute;top:-14px;left:12px;width:32px;height:32px}
+ .eh{min-height:0}
+ .topic>.exs{padding:18px 8px 12px;gap:22px}
+ .tp .bar,.topic .lnk{display:none}
+ .sum{grid-template-columns:1fr}
+ .topic>summary{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){.bar i,.ex,.num,.chev{transition:none}}
+@media print{.sum .jump,.chev,.topic .lnk{display:none}.ex{break-inside:avoid}.topic{border:0}}
+
+.secs{flex-basis:100%;display:flex;gap:8px;margin-bottom:2px}
+.sec{flex:1;font:inherit;font-weight:750;font-size:1.02rem;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.sec small{font-weight:500;opacity:.7;margin-left:8px;font-size:.8rem}
+.sec.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab.off{display:inline-block;opacity:.45;border-style:dashed;cursor:default}
+@media (max-width:640px){.sec small{display:block;margin:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Semantics &amp; Pragmatics Study Guide</h1>
+<p class="sub">Hurford, Heasley &amp; Smith, <i>Semantics: A Coursebook</i> (2nd ed.). Two sections, each unit with a Theory page and an Exercises page (a box under each exercise for your answer).</p>
+</header>
+<div class="map"><b>Semantics</b> = Units 9, 10, 11, 27 &nbsp;·&nbsp; <b>Pragmatics</b> = Unit 2 (sentence, utterance, proposition), Unit 21 (speech acts), Unit 25 (propositions and illocutions), Unit 26 (conversational implicature).</div>
+<nav id="nav"></nav>
+<div id="tools" class="tools" style="display:none"><span id="st">Answers save automatically</span><button id="copy">Copy all my answers</button><button id="dl">Download .txt</button><button id="clr">Clear</button></div>
+<main id="main"></main>
+</div>
+<script>
+const U=[
+{id:'u9',n:'Unit 9',t:'Sense properties and stereotypes',pg:'',c:'--c9',rows:[
+{h:'Sense properties',p:'',k:`<div class="def"><b>Sense</b> = the indispensable hard core of a word's meaning: what it contributes through its place in the language, not what it happens to point at. A <b>sense property</b> is something that follows from sense alone.</div>
+<ul><li>Sense is worked out <b>inside the language</b>: <i>bachelor</i> means <i>unmarried man</i> whether or not any bachelor exists.</li>
+<li>Sense properties show up as <b>relations between sentences</b>: some sentences are true by sense alone, some false by sense alone, some depend on the world.</li>
+<li><b>Reference</b> (what a phrase picks out on one occasion) changes from use to use; <b>sense</b> stays put.</li></ul>`},
+{h:'Analytic, synthetic, contradictory',p:'',k:`<div class="def"><b>Analytic</b> = true by sense alone. <b>Contradictory</b> = false by sense alone. <b>Synthetic</b> = true or false depending on how the world is.</div>
+<table><tr><th>Sentence</th><th>Type</th><th>Why</th></tr>
+<tr><td><i>A bachelor is an unmarried man.</i></td><td>analytic</td><td>the sense of <i>bachelor</i> already contains <i>unmarried man</i></td></tr>
+<tr><td><i>My bachelor brother is married.</i></td><td>contradictory</td><td>clashes with the sense</td></tr>
+<tr><td><i>My brother is a bachelor.</i></td><td>synthetic</td><td>you must check the facts</td></tr></table>
+<ul><li><b>Imagination test:</b> try to picture a situation where the sentence is false. If you cannot, it is analytic.</li>
+<li>Analytic sentences tell you about <b>language</b>, not about the world.</li></ul>`},
+{h:'Stereotypes',p:'',k:`<div class="def"><b>Stereotype</b> = the typical features people associate with a kind of thing (tigers: striped, fierce). <b>Typical is not the same as necessary.</b></div>
+<ul><li><i>Tigers have stripes</i> is <b>synthetic</b>: an albino tiger is odd, but not a contradiction.</li>
+<li><b>Denial test:</b> ‘This is a tiger but it has no stripes’ is unusual; ‘This is a tiger but it is not an animal’ is contradictory. Only the second denies the sense.</li>
+<li>Stereotypes differ between people and cultures and change over time; sense is what speakers must share to communicate.</li></ul>`},
+{h:'Sense or stereotype?',p:'',k:`<table><tr><th>Question</th><th>Sense</th><th>Stereotype</th></tr>
+<tr><td>Does denying it give a contradiction?</td><td>yes</td><td>no, just unusual</td></tr>
+<tr><td>Is it true of every genuine example?</td><td>yes</td><td>only typically</td></tr>
+<tr><td>Would all speakers agree?</td><td>yes</td><td>not always</td></tr></table>
+<ul><li>Some cases are debatable. Say <i>why</i> you place a feature where you do.</li></ul>`}]},
+{id:'u10',n:'Unit 10',t:'Sense relations (1)',pg:'',c:'--c10',rows:[
+{h:'Synonymy',p:'',k:`<div class="def"><b>Synonyms</b> = expressions with the same (or nearly the same) sense. Test: swap one for the other and the truth of the sentence does not change; the two sentences entail each other.</div>
+<ul><li><b>Strict</b> synonymy is rare (<i>couch / sofa</i>). Most pairs are <b>near</b>-synonyms.</li>
+<li>Pairs can share a sense and still differ in <b>register</b> (<i>begin / commence</i>), <b>dialect</b> (<i>lift / elevator</i>), <b>attitude</b> (<i>slim / skinny</i>) or typical company (<i>strong tea</i>, not <i>powerful tea</i>).</li>
+<li>Synonymy is about <b>sense</b>, not reference.</li></ul>`},
+{h:'Complementary and gradable opposites',p:'',k:`<div class="def"><b>Complementary (binary)</b> = exactly two options; denying one asserts the other (<i>alive / dead</i>, <i>pass / fail</i>). <b>Gradable</b> = ends of a scale with a middle ground (<i>hot / cold</i>, <i>tall / short</i>).</div>
+<ul><li><i>Not alive</i> entails <i>dead</i>. <i>Not hot</i> does <b>not</b> entail <i>cold</i>.</li>
+<li>Gradable terms allow comparatives (<i>hotter</i>, <i>taller</i>) and intensifiers (<i>very tall</i>).</li>
+<li>The standard moves with the noun: <i>a big mouse</i> is smaller than <i>a small elephant</i>.</li></ul>`},
+{h:'Converses and directional opposites',p:'',k:`<div class="def"><b>Converses</b> = the same situation seen from opposite ends: <i>buy / sell</i>, <i>parent / child</i>, <i>above / below</i>.</div>
+<ul><li><i>Ann buys a car from Bo</i> entails <i>Bo sells a car to Ann</i>.</li>
+<li><b>Directional (reversive) opposites</b> describe movement in opposite directions or undoing: <i>up / down</i>, <i>enter / leave</i>, <i>tie / untie</i>.</li></ul>`},
+{h:'Telling the relations apart',p:'',k:`<table><tr><th>Relation</th><th>Example</th><th>Test</th></tr>
+<tr><td>synonymy</td><td>couch / sofa</td><td>swap, same truth</td></tr>
+<tr><td>complementary</td><td>alive / dead</td><td>not X entails Y</td></tr>
+<tr><td>gradable</td><td>hot / cold</td><td>middle ground, comparatives</td></tr>
+<tr><td>converse</td><td>buy / sell</td><td>swap the viewpoint, same situation</td></tr>
+<tr><td>directional</td><td>up / down</td><td>opposite movement</td></tr></table>`}]},
+{id:'u11',n:'Unit 11',t:'Sense relations (2)',pg:'',c:'--c11',rows:[
+{h:'Hyponymy',p:'',k:`<div class="def"><b>Hyponymy</b> = X is a hyponym of Y when the sense of X includes the sense of Y. Y is the <b>superordinate</b>. <i>Tulip</i> is a hyponym of <i>flower</i>.</div>
+<ul><li><i>It's a tulip</i> entails <i>It's a flower</i>, but not the other way round: the relation is <b>one-directional</b>.</li>
+<li>It chains upward: <i>poodle → dog → animal</i> (transitive).</li>
+<li>Hyponymy is "is a kind of", not "is a part of".</li></ul>`},
+{h:'Incompatibility and taxonomy',p:'',k:`<div class="def"><b>Incompatible</b> terms at the same level cannot both apply to one thing: <i>tulip / rose / daffodil</i>. Terms sharing a superordinate are <b>co-hyponyms</b>.</div>
+<ul><li><i>It's a tulip</i> entails <i>It's not a rose</i>.</li>
+<li>A <b>taxonomy</b> is a tree of levels (animal → dog → poodle) with incompatible terms side by side on each level.</li>
+<li>Unlike opposites, incompatibility can involve <b>more than two</b> terms (colours, days of the week).</li></ul>`},
+{h:'Part and whole',p:'',k:`<div class="def"><b>Meronymy</b> = part–whole: <i>finger</i> is a part of <i>hand</i>, <i>hand</i> of <i>arm</i>.</div>
+<ul><li><i>It's a finger</i> does <b>not</b> entail <i>It's a hand</i>, so this is not hyponymy.</li>
+<li>Part–whole chains work for a while but are not always natural all the way up.</li>
+<li>Test: "X is a kind of Y" (hyponymy) vs "X is a part of Y" (meronymy).</li></ul>`},
+{h:'Putting the relations together',p:'',k:`<table><tr><th>Relation</th><th>Example</th><th>Key test</th></tr>
+<tr><td>hyponymy</td><td>tulip / flower</td><td>X entails Y, not reverse</td></tr>
+<tr><td>incompatibility</td><td>tulip / rose</td><td>X entails not-Y</td></tr>
+<tr><td>meronymy</td><td>finger / hand</td><td>part of, no entailment</td></tr></table>
+<ul><li>Look at <b>Unit 10</b> for synonymy and the opposites.</li></ul>`}]},
+{id:'u27',n:'Unit 27',t:'Non-literal meaning: idioms, metaphor, and metonymy',pg:'',c:'--c27',rows:[
+{h:'Literal and non-literal meaning',p:'',k:`<div class="def"><b>Literal</b> meaning = what the words mean by the rules of the language. <b>Non-literal</b> = the speaker means something different from what the words literally say.</div>
+<ul><li>Hearers notice a clash between the literal reading and the context, then look for another reading.</li>
+<li>Three main kinds: <b>idioms</b>, <b>metaphor</b>, <b>metonymy</b>.</li>
+<li>Non-literal meaning is <b>systematic</b>, not random.</li></ul>`},
+{h:'Idioms',p:'',k:`<div class="def"><b>Idiom</b> = a fixed expression whose meaning cannot be worked out from its parts: <i>kick the bucket</i>, <i>spill the beans</i>.</div>
+<ul><li><b>Frozen parts:</b> <i>kick the pail</i> loses the idiom.</li>
+<li><b>Limited grammar:</b> <i>The bucket was kicked</i> loses the idiomatic meaning.</li>
+<li>Stored as a unit, like a long word. Many began as metaphors and became fixed.</li>
+<li>Rarely translate word for word.</li></ul>`},
+{h:'Metaphor',p:'',k:`<div class="def"><b>Metaphor</b> = talking about one thing (the <b>target</b>) as if it were another (the <b>source</b>), based on perceived similarity: <i>Juliet is the sun</i>.</div>
+<ul><li>Only <b>some</b> features of the source transfer (the sun: bright, warm, central, life-giving).</li>
+<li>Literally false or odd, so hearers look for a non-literal reading (compare the maxim of quality in Unit 26).</li>
+<li><b>Fresh</b> metaphors are new; <b>conventional</b> ones are common; <b>dead</b> ones are no longer noticed (<i>the leg of the table</i>).</li></ul>`},
+{h:'Metonymy',p:'',k:`<div class="def"><b>Metonymy</b> = naming something by naming something closely associated with it: <i>The White House issued a statement</i>.</div>
+<ul><li>Common patterns: <b>part for whole</b> (<i>all hands on deck</i>), <b>container for contents</b> (<i>drink the bottle</i>), <b>producer for product</b> (<i>reading Chomsky</i>), <b>place for institution</b> (<i>Wall Street panicked</i>).</li>
+<li>Metaphor works by <b>similarity</b>; metonymy by <b>association</b> (closeness in the world).</li></ul>`}]},
+{id:'u2',n:'Unit 2',t:'Sentences, utterances and propositions',pg:'book pp. 16–25',c:'--p1',rows:[
+{h:'Utterance',p:'pp. 16–17',k:`<div class="def"><b>Utterance</b> = any stretch of talk by one person, with silence before and after. The USE of language by a speaker on a particular occasion.</div>
+<ul><li>A <b>physical event</b>: it happens at a time and place, can be loud, slow, in an accent, and “dies on the wind”.</li>
+<li>May be a word, a phrase, a sentence or several sentences, even a fragment.</li>
+<li>Must be real language (a nonsense string is not an utterance).</li>
+<li>Same sentence read twice = two utterances.</li></ul>`},
+{h:'Sentence',p:'pp. 17–20',k:`<div class="def"><b>Sentence</b> = an abstract string of words put together by a language’s grammar; the <i>ideal</i> string behind many utterances. Also: a grammatically complete string expressing a complete thought.</div>
+<ul><li>Not an event: no time, place, loudness or accent. But it <b>does</b> belong to a language.</li>
+<li>Different words or different order = different sentence (<i>rolled up the carpet</i> ≠ <i>rolled the carpet up</i>).</li>
+<li><b>Notation:</b> ‘single quotes’ = utterance; <i>italics</i> = sentence/word.</li>
+<li>Non-sentences (<i>‘Coffee, please’</i>, <i>‘In 1832’</i>) are understood as abbreviations of whole sentences.</li></ul>`},
+{h:'Proposition',p:'pp. 20–23',k:`<div class="def"><b>Proposition</b> = the part of the meaning of a declarative utterance that describes a state of affairs.</div>
+<ul><li><b>Truth test:</b> if one sentence can be true while the other is false, they express different propositions.</li>
+<li>True propositions = facts; false ones aren’t. You can entertain either, but only true ones can be <b>known</b>.</li>
+<li>A declarative <b>asserts</b> a proposition; an interrogative or imperative only <b>mentions</b> it. Same <b>propositional content</b>: <i>John can go</i> / <i>Can John go?</i></li>
+<li>Propositions belong to <b>no language</b> (perfect translations share one).</li></ul>`},
+{h:'How the three relate',p:'pp. 23–24',k:`<table><tr><th></th><th>Utterance</th><th>Sentence</th><th>Proposition</th></tr>
+<tr><td>loud / quiet</td><td>✔</td><td>✘</td><td>✘</td></tr><tr><td>grammatical or not</td><td>✔</td><td>✔</td><td>✘</td></tr>
+<tr><td>true / false</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>accent</td><td>✔</td><td>✘</td><td>✘</td></tr><tr><td>in a language</td><td>✔</td><td>✔</td><td>✘</td></tr></table>
+<ul><li>Family tree: one proposition → many sentences → each uttered endlessly many times.</li>
+<li>A proposition is public and not a process; a <i>thought</i> is private.</li></ul>`}]},
+{id:'u21',n:'Unit 21',t:'Speech acts',pg:'book pp. 260–268',c:'--p2',rows:[
+{h:'Words do things',p:'pp. 260–263',k:`<div class="def"><b>Assertion</b>: uttering a declarative and committing yourself to a state of affairs. <b>Descriptive Fallacy</b>: the view that the only purpose of assertions is to describe.</div>
+<ul><li>Referring and asserting are purely linguistic acts.</li>
+<li>Speakers also warn, complain, insult, reassure… These acts belong to <b>utterance meaning</b>, not sentence meaning.</li>
+<li>One sentence can perform many different acts (<i>There’s a piece of fish on the table</i>).</li>
+<li>Many acts (congratulating, bidding, promising) can be done by words <i>or</i> gestures.</li></ul>`},
+{h:'Performative vs constative',p:'pp. 263–264',k:`<div class="def"><b>Performative</b>: an utterance that performs an act AND describes it at once (<i>‘I promise to repay you’</i>).<br><b>Constative</b>: an assertion that isn’t performative (<i>‘I’m trying to open this box’</i>).</div>
+<ul><li><i>‘John promised to repay me’</i> describes a promise but isn’t one, so it is constative.</li>
+<li>Describing a belief or state (<i>I believe, I think</i>) is constative.</li>
+<li>Performativity belongs to <b>utterances</b>, not sentences or propositions.</li></ul>`},
+{h:'Performative verbs and the hereby test',p:'pp. 265–267',k:`<div class="def"><b>Performative verb</b>: in a simple positive present sentence with a 1st person singular subject, it makes the utterance performative (<i>apologize, promise, declare, condemn</i>; not <i>argue, squeal, punish</i>).</div>
+<ul><li>Typical pattern: <b>I + performative verb, present tense</b>.</li>
+<li><b>Exceptions</b> with other subjects: <i>You are hereby forbidden…</i> (2nd), <i>Passengers are requested…</i> (3rd), <i>We thank you</i> (1st plural).</li>
+<li><b>Hereby test</b>: if <i>hereby</i> fits naturally, it is performative (<i>I hereby warn you</i> ✔, <i>I hereby believe</i> ✘).</li>
+<li>Public-ceremony verbs: <i>name, baptize, pronounce, declare, plead</i>.</li></ul>`}]},
+{id:'u25',n:'Unit 25',t:'Propositions and illocutions',pg:'book pp. 303–313',c:'--p6',rows:[
+{h:'Sentence meaning vs utterance meaning',p:'p. 304',k:`<div class="def"><b>Sentence meaning</b>: what a sentence means regardless of context. <b>Utterance meaning</b>: what a speaker means by an utterance in a situation.</div>
+<ul><li>The gap is smallest when speakers are direct, largest with irony, diplomacy or politeness.</li>
+<li>Politeness is a main motive for choosing indirect illocutions.</li></ul>`},
+{h:'Propositional content of directives',p:'pp. 304–306',k:`<div class="def">The <b>propositional content</b> of a directive = a declarative describing the action required of the hearer (<i>Relax!</i> → <i>You will relax</i>).</div>
+<ul><li><b>Asserting</b> it (<i>You will…</i>) carries out the directive but is blunt.</li>
+<li><b>Questioning</b> it (<i>Will you…?</i>) is usually more polite, though not always (<i>Won’t you give up?</i> changes the act).</li></ul>`},
+{h:'Propositional content of commissives',p:'pp. 306–308',k:`<div class="def">For a commissive it is a declarative describing the action the <b>speaker</b> will perform (<i>I will…</i>).</div>
+<table><tr><th></th><th>Directives</th><th>Commissives</th></tr><tr><td>Assert content</td><td>relatively impolite</td><td>moderately polite</td></tr><tr><td>Question content</td><td>relatively polite</td><td>moderately polite, not always appropriate</td></tr></table>
+<ul><li>Commissives are done by asserting (<i>I’ll help</i>) but <b>not</b> by questioning (<i>Will I help?</i>).</li>
+<li>Propositions don’t necessarily “come before” speech acts.</li></ul>`},
+{h:'Reference, predication and illocution indicators',p:'pp. 308–311',k:`<ul><li>Most utterances use reference and predication (<i>Will you turn off the kitchen light?</i>: refers to <i>you</i> and <i>the kitchen light</i>; predicate <i>turn off</i>; future).</li>
+<li>Speaker and hearer needn’t be mentioned: <i>Thank you / Thanks a lot / Go away</i>.</li>
+<li><b>Primary illocution indicators</b> (<i>Hello, Goodbye, Hey!, Bravo, Hi, Pardon?, Eh?</i>): no proposition, no reference or predicate. They are verbal gestures, like waves and nods.</li>
+<li><i>Please</i> is special: it can sit mid-sentence and marks a request.</li></ul>`}]},
+{id:'u26',n:'Unit 26',t:'Conversational implicature',pg:'book pp. 314–326',c:'--p7',rows:[
+{h:'Entailment vs inference',p:'pp. 314–316',k:`<div class="def"><b>Inference</b>: any conclusion you’re entitled to draw. <b>Entailment</b>: if A is true, B must be true.</div>
+<ul><li>All entailments are inferences, but <b>not all inferences are entailments</b>.</li>
+<li><i>Some students came</i> does <b>not</b> entail <i>not all came</i> (some may even be all).</li>
+<li>Implicature = a reasonable inference that isn’t an entailment; it belongs to <b>utterance meaning</b>.</li></ul>`},
+{h:'Co-operative Principle and maxims',p:'pp. 316–318',k:`<div class="def"><b>Co-operative Principle</b>: be as helpful to your hearer as you can.</div>
+<table><tr><th>Maxim</th><th>Idea</th></tr><tr><td><b>Relevance</b></td><td>stay on topic</td></tr><tr><td><b>Informativeness</b></td><td>say as much as needed, no more, no less</td></tr><tr><td><b>Clarity</b></td><td>be understandable (incl. brevity, no ambiguity)</td></tr></table>
+<ul><li>Co-operative means more than truthful: a speaker can be true yet unhelpful.</li></ul>`},
+{h:'How implicature works',p:'pp. 318–323',k:`<ul><li>The hearer assumes the speaker is being co-operative, then reasons: “if Z were true, a helpful speaker would have said so.”</li>
+<li><b>Relevance</b>: <i>Mary speaks French</i> (asked about John’s daughters) ⟹ Mary is John’s daughter.</li>
+<li><b>Informativeness</b>: <i>Some came</i> ⟹ not all came.</li>
+<li><b>Clarity/brevity</b>: <i>We don’t not drink</i> ⟹ something subtler than <i>We drink</i>.</li>
+<li><i>I tried to buy salt</i> ⟹ I didn’t buy it.</li>
+<li>Comparison: ENTAILS = sentence X → sentence Y (truth). IMPLICATES = utterance of X + assumption of helpfulness → Z.</li></ul>`},
+{h:'Cancellation: implicature vs entailment',p:'pp. 323–324',k:`<div class="def">An implicature is <b>cancelled</b> when the rest of the utterance explicitly contradicts it.</div>
+<ul><li>Implicatures <b>can</b> be cancelled without contradiction: <i>I tried to buy salt, and in fact I succeeded</i>; <i>Some, in fact all, of my friends…</i></li>
+<li>Entailments <b>cannot</b>: <i>I killed Cock Robin and he didn’t die</i> is a contradiction.</li>
+<li>Implicatures are therefore non-truth-conditional inferences (Grice).</li></ul>`}]}
+];
+const X={
+u9:[
+[`<b>Practice: Sense or reference?</b> Does the sense or the reference change from one occasion to the next? (1) ‘my brother’ said by two different people (2) <i>unmarried man</i> (3) ‘this chair’ pointed at two different chairs (4) <i>bachelor</i> in a dictionary`,
+`<b>Practice: No match needed.</b> Why can a word have sense even when nothing in the world matches it (for example <i>unicorn</i>)? Answer in two sentences.`,
+`<b>Practice: What follows from sense?</b> Which of these follow from the sense of <i>bachelor</i>? (a) he is male (b) he is unmarried (c) he lives alone (d) he is lonely (e) he is an adult`],
+[`<b>Practice: A, S or C?</b> Write analytic (A), synthetic (S) or contradictory (C): (1) <i>A square has four sides</i>. (2) <i>My sister is a spinster and she is married</i>. (3) <i>My sister is a spinster</i>. (4) <i>A widow is a woman whose husband has died</i>. (5) <i>The queen is standing in the garden</i>. (6) <i>A triangle has four sides</i>.`,
+`<b>Practice: Your own.</b> Write one analytic, one contradictory and one synthetic sentence that contain the word <i>widow</i>.`,
+`<b>Practice: The imagination test.</b> Try to imagine a situation where each is false. Can you? (a) <i>A bachelor is unmarried</i>. (b) <i>The bachelor next door is tall</i>. (c) <i>Every circle is round</i>. (d) <i>The mayor is a woman</i>. What does the test tell you?`,
+`<b>Practice: Both at once?</b> Can one sentence be analytic and synthetic at the same time? Explain.`],
+[`<b>Practice: Sense or stereotype?</b> Write S (sense) or T (stereotype): (1) Tigers are striped. (2) Bachelors are unmarried. (3) Grandmothers are kind. (4) Spinsters are unmarried. (5) Birds can fly. (6) Bachelors are men.`,
+`<b>Practice: The denial test.</b> Is each denial a contradiction (C) or just unusual (U)? (1) ‘This is a tiger, but it has no stripes.’ (2) ‘This is a tiger, but it is not an animal.’ (3) ‘She is a grandmother, but she has no grandchildren.’ (4) ‘He is a bachelor, but he is married.’`,
+`<b>Practice: Whose stereotype?</b> Give a stereotype of <i>teacher</i> that differs between two cultures or generations you know. Why can't such a feature belong to the sense of the word?`],
+[`<b>Practice: Sort the features.</b> For <i>tiger</i>, say whether each is sense, stereotype or debatable, and why: (a) is an animal (b) is striped (c) is dangerous (d) is a big cat`,
+`<b>Practice: Teach it.</b> Explain the difference between sense and stereotype in two sentences a first-year student would follow.`]
+],
+u10:[
+[`<b>Practice: Same sense?</b> Yes or No (and defend the borderline ones): (1) <i>couch</i> / <i>sofa</i> (2) <i>begin</i> / <i>commence</i> (3) <i>cheap</i> / <i>inexpensive</i> (4) <i>buy</i> / <i>purchase</i> (5) <i>youth</i> / <i>adolescent</i>`,
+`<b>Practice: What differs?</b> These pairs share a sense. Say whether the difference is register, dialect or attitude: (a) <i>lift</i> / <i>elevator</i> (b) <i>die</i> / <i>pass away</i> (c) <i>slim</i> / <i>skinny</i> (d) <i>father</i> / <i>dad</i>`,
+`<b>Practice: Sentence synonymy.</b> Do the two sentences entail each other? (1) <i>The dog bit the postman</i> / <i>The postman was bitten by the dog</i> (2) <i>Mary is taller than Jim</i> / <i>Jim is shorter than Mary</i> (3) <i>Everyone left</i> / <i>No one stayed</i>`,
+`<b>Practice: Why so rare?</b> Why are perfect synonyms rare? Give a pair that looks like synonyms and one context where they cannot be swapped.`],
+[`<b>Practice: Complementary or gradable?</b> Decide, and be ready to defend the tricky ones: (1) alive / dead (2) hot / cold (3) pass / fail (4) tall / short (5) open / shut (6) male / female (7) happy / sad`,
+`<b>Practice: The ‘not’ test.</b> Does the first entail the second? (1) <i>The patient is not alive</i> / <i>The patient is dead</i> (2) <i>The soup is not hot</i> / <i>The soup is cold</i> (3) <i>She did not pass</i> / <i>She failed</i> (4) <i>He is not tall</i> / <i>He is short</i> What does the pattern show?`,
+`<b>Practice: Moving standards.</b> Why can <i>a big mouse</i> be smaller than <i>a small elephant</i>? What does this show about gradable opposites?`,
+`<b>Practice: Your own.</b> Give two more complementary pairs and two more gradable pairs, with a comparative form for each gradable one.`],
+[`<b>Practice: Converse?</b> Converse (C) or not (N)? Justify any doubtful ones: (1) buy / sell (2) parent / child (3) above / below (4) husband / wife (5) teach / learn (6) win / lose (7) borrow / lend`,
+`<b>Practice: The other point of view.</b> Rewrite from the opposite viewpoint: (1) <i>Ann lent Bill her bike</i> (2) <i>The shop is above the bank</i> (3) <i>Dr Lee is Sam's teacher</i> (4) <i>Fred owns the house</i>`,
+`<b>Practice: Directional opposites.</b> Give the opposite movement or action: (1) enter (2) arrive (3) ascend (4) tie (5) inflate`,
+`<b>Practice: Pick a side.</b> Is <i>husband</i> / <i>wife</i> a complementary pair, a converse pair, or both? Argue for one position.`],
+[`<b>Practice: Name the relation.</b> Synonym, complementary, gradable, converse or directional? (a) rich / poor (b) employer / employee (c) sofa / couch (d) enter / leave (e) true / false`,
+`<b>Practice: Choose a test.</b> For each relation (synonymy, complementary, gradable, converse) write a pair of sentences you could use as a test.`,
+`<b>Practice: Teach it.</b> Explain the difference between <i>hot</i> / <i>cold</i> and <i>alive</i> / <i>dead</i> without using the word "gradable".`]
+],
+u11:[
+[`<b>Practice: Find the superordinate.</b> Name a superordinate for each: (1) tulip (2) poodle (3) sparrow (4) lorry (5) violin (6) Tuesday`,
+`<b>Practice: Which way?</b> Does the first entail the second, the second the first, both or neither? (1) <i>It's a rose</i> / <i>It's a flower</i> (2) <i>It's a mammal</i> / <i>It's a dog</i> (3) <i>It's red</i> / <i>It's coloured</i> (4) <i>She is a girl</i> / <i>She is a child</i>`,
+`<b>Practice: Build a chain.</b> Write a three-step hyponymy chain starting at <i>poodle</i> and going up. Is hyponymy transitive? Why?`],
+[`<b>Practice: Incompatible?</b> Yes or No: (1) tulip / rose (2) red / scarlet (3) Monday / Friday (4) dog / pet (5) square / circle (6) spoon / knife`,
+`<b>Practice: Co-hyponyms.</b> List four co-hyponyms of <i>vehicle</i> and write the entailment you would use to show they are incompatible.`,
+`<b>Practice: More than two.</b> Why is the relation between <i>red</i>, <i>green</i> and <i>blue</i> different from the opposites in Unit 10?`,
+`<b>Practice: Mini taxonomy.</b> Draw or describe a three-level tree for kinds of furniture, with at least three incompatible terms on one level.`],
+[`<b>Practice: Part-of or kind-of?</b> Write P (part) or K (kind): (1) finger / hand (2) poodle / dog (3) wheel / car (4) tulip / flower (5) page / book (6) violin / instrument`,
+`<b>Practice: The entailment check.</b> Why does <i>It's a poodle</i> entail <i>It's a dog</i> while <i>It's a finger</i> does not entail <i>It's a hand</i>?`,
+`<b>Practice: A part chain.</b> Make a part–whole chain from <i>fingernail</i> upward. Where does it stop sounding natural?`],
+[`<b>Practice: Name the relation.</b> Hyponymy, incompatibility, meronymy, synonymy or converse? (a) cat / animal (b) cat / dog (c) leg / chair (d) sofa / couch (e) buy / sell (f) squash / vegetable`,
+`<b>Practice: Same or different?</b> Write one test sentence that shows how meronymy differs from hyponymy.`,
+`<b>Practice: Map it.</b> Sketch a one-page map linking all the relations of Units 10 and 11, then explain it in one sentence.`]
+],
+u27:[
+[`<b>Practice: Literal or not?</b> Write L (literal) or N (non-literal): (1) ‘The soup is boiling hot.’ (2) ‘She has a heart of stone.’ (3) ‘The meeting is a zoo.’ (4) ‘Please sit down.’ (5) ‘It’s raining cats and dogs.’ (6) ‘I’m starving.’`,
+`<b>Practice: How do you know?</b> How does a hearer know that ‘Time is money’ should not be taken literally?`],
+[`<b>Practice: Idiom or not?</b> Idiom (I) or ordinary phrase (O): (1) kick the bucket (2) kick the ball (3) spill the beans (4) spill the milk (5) pull someone’s leg (6) pull the rope`,
+`<b>Practice: Frozen forms.</b> Change each as shown and say whether the idiomatic meaning survives: (1) <i>He kicked the bucket</i> as a passive (2) <i>She spilled the beans</i> with <i>peas</i> (3) <i>They pulled his leg</i> as a passive. What does this show about idioms?`,
+`<b>Practice: From the parts?</b> Can you work out <i>red herring</i> from <i>red</i> and <i>herring</i>? What does this suggest about how idioms are stored?`,
+`<b>Practice: Translate it.</b> Pick an idiom from your own first language and translate it word for word into English. Why does it fail?`],
+[`<b>Practice: Source and target.</b> Name the source and the target: (1) ‘Juliet is the sun.’ (2) ‘Time is money.’ (3) ‘The classroom was a zoo.’ (4) ‘Her argument was a house of cards.’`,
+`<b>Practice: Unpack it.</b> For ‘Juliet is the sun’, list three features of the sun that transfer to Juliet and one that does not.`,
+`<b>Practice: Dead or fresh?</b> Dead (D) or fresh (F)? (1) the leg of the table (2) a sea of faces (3) the foot of the hill (4) the news was a cold shower`,
+`<b>Practice: Why not rejected?</b> ‘Juliet is the sun’ is literally false. Why do hearers not reject it, and how does this connect to the maxim of quality in Unit 26?`],
+[`<b>Practice: What stands for what?</b> (1) ‘The White House issued a statement.’ (2) ‘I’m reading Chomsky.’ (3) ‘The kettle’s boiling.’ (4) ‘Wall Street panicked.’ (5) ‘All hands on deck.’`,
+`<b>Practice: Name the pattern.</b> Part for whole, container for contents, producer for product, or place for institution? (a) ‘I’ll have a Heineken.’ (b) ‘Paris and Berlin disagree.’ (c) ‘He drank the whole bottle.’ (d) ‘We need more hands.’`,
+`<b>Practice: Metaphor or metonymy?</b> Decide: (1) ‘The crown rejected the proposal.’ (2) ‘Her room is a pigsty.’ (3) ‘The suits arrived at nine.’ (4) ‘He is a lion in battle.’ What question helps you decide?`,
+`<b>Practice: The difference.</b> Complete in your own words: metaphor works through ____, metonymy works through ____.`]
+],
+u2:[
+[`<b>Utterance? (p. 16).</b> Yes/No: (1) ‘Hello’ (2) ‘Not much’ (3) a long passage about utterances (4) ‘Pxgotmgt’ (5) ‘Schplotzenpflaaaaaaargh!’`,
+`<b>U or S (p. 17).</b> (a) ‘The train now arriving at platform one is the 11.15 from King’s Cross’ (b) <i>The pelican ignores the linguist</i>`,
+`<b>Notation (p. 18).</b> What is wrong? (a) John announced <i>Mary’s here</i> in his squeakiest voice (b) ‘Mary thought how nice John was’`,
+`<b>SG Q3.</b> State the conventions that distinguish a sentence from an utterance, with one illustration of each.`],
+[`<b>Macbeth (p. 17).</b> Yes/No: (1) Do all authentic performances begin with the same sentence? (2) …the same utterance? (3) Time and place of a sentence? (4) …of an utterance? (5) A loud sentence? (6) A slow utterance?`,
+`<b>Language (p. 18).</b> Does it make sense to ask what language a sentence belongs to? Which language: <i>Le jour de gloire est arrivé</i>; <i>Alle Menschen sprechen eine Sprache</i>?`,
+`<b>Whole sentences? S/NS (p. 19).</b> (1) ‘John’ (2) ‘Who is there?’ (3) ‘Mine’ (4) ‘It’s mine’ (5) ‘Where shall I…?’`,
+`<b>Complete the fragment (pp. 19–20).</b> Write the full sentence: (1) Magnus: ‘When did Goethe die?’ Fred: ‘In 1832’ (2) Hostess: ‘Tea or coffee?’ Guest: ‘Coffee, please’ (3) ‘Who won Waterloo?’ ‘Wellington’`,
+`<b>SG Q2.</b> Is semantics concerned only with complete sentences? Explain.`],
+[`<b>Same proposition? (p. 20).</b> Could one be true and the other false? (1) Harry took out the garbage / took the garbage out (2) John gave Mary a book / Mary was given a book by John (3) Isobel loves Tony / Tony loves Isobel (4) George danced with Ethel / didn’t dance with Ethel (5) Dr Findlay killed Janet / caused Janet to die`,
+`<b>Facts (p. 21).</b> Yes/No: (1) Is it a fact there are lions in Africa? (2) Is that proposition true? (3) Is it a fact that Arkansas is uninhabited? (4) Is that proposition true?`,
+`<b>Entertaining propositions (p. 21).</b> (1) John wonders whether Alice is deceiving him: does he have that proposition in mind? (2) ‘If Mary came to the party, Phyllis must have been upset’ (3) ‘Was your father in the Navy?’ (4–5) Odd? <i>Pamela considered the fact / the proposition that her mother was alive and realized it could not possibly be true.</i>`,
+`<b>Asserted? (p. 22).</b> (1) Any proposition asserted? (a) ‘Have you seen my toothbrush?’ (b) ‘Get out of here this minute!’ (c) ‘I’m afraid I’ll have to ask you to leave’ (2) Same propositional content? (a) Go away, will you? / You will go away (b) Pigs might fly / I’m a Dutchman (c) I am an idiot / Am I an idiot?`,
+`<b>SG Q4.</b> Same or different propositions: (a) Mary read the book / The book was read by Mary (b) Fred took back the book / took the book back (c) The cat chased the rat / The cat was chased by the rat (d) The chef cooked the meal / had the meal cooked (e) Hondas are easy to fix / It’s easy to fix Hondas`,
+`<b>SG Q5.</b> Explain: when a speaker utters a simple declarative he asserts the proposition; with an interrogative or imperative he can mention it without asserting its truth.`,
+`<b>SG Q6.</b> Asserted or not? (a) John left yesterday (b) Did John leave yesterday? (c) Can John leave this afternoon? (d) John, get out of here (e) John!`,
+`<b>SG Q7.</b> Same propositional content? If so, name it: (a) Can John have some cake? / John has some cake (b) Take out the garbage / You will take out the garbage (c) Can you pass the salt? / The salt shaker is nearly empty`],
+[`<b>Chart (p. 23).</b> Mark ✔/✘ for utterances, sentences, propositions: loud or quiet; grammatical or not; true or false; in a regional accent; in a particular language. Then: can the same proposition be expressed by different sentences? Can one sentence be realised by different utterances?`,
+`<b>SG Q8.</b> Utterances can be loud, accented, in a language. What other characteristics can utterances have?`,
+`<b>SG Q1.</b> Explain: sentence, utterance, proposition, declarative, interrogative, imperative sentence.`]
+],
+u21:[
+[`<b>Entry test (p. 260).</b> (1) Fred and Jack both say ‘How are you today?’: same utterance? (2) How many sentences? (3) Can an utterance’s exact time/date/place be given? (4) Is a sentence an event? (5) Does <i>the man</i> in an out-of-context sentence have a referent? (6) Does ‘Elvis is great’ involve referring?`,
+`<b>Describe only? (p. 261).</b> Is the main purpose to describe a state of affairs? (1) ‘There is a wasp in your left ear’ (2) ‘Someone has broken the space-bar on my typewriter’ (3) ‘This gun is loaded’ (4) ‘You are a fool’ (5) ‘I love you’`,
+`<b>Purposes (pp. 261–262).</b> Give one or two purposes for utterances (2)–(5) above (example for (1): to warn the hearer of being stung).`,
+`<b><i>Fish on the table</i> (p. 262).</b> Could <i>There’s a piece of fish on the table</i> be used to (1) complain to a waiter (2) warn a spouse about the cat (3) reassure a spouse about lunch (4) incriminate a child? (5) Do sentences generally match single acts?`,
+`<b>Gestures (p. 263).</b> Can you (1) congratulate with a pat/hug (2) with ‘Well done’ (3) bid by nodding (4) by saying ‘Eleven pounds’ (5) promise by a nod (6) promise with ‘I promise…’?`,
+`<b>SG Q2–Q3.</b> Explain why actions and words aren’t entirely distinct, with an example. What does “actions can be performed with words” mean, and what are such acts called?`,
+`<b>SG Q4–Q5.</b> For each, give one or two speaker purposes and explain how it shows the Descriptive Fallacy; then name the kinds of acts (warning, requesting, complaining…): (a) ‘The car is dirty.’ (b) ‘Is it right to allow skateboarding on our sidewalks?’ (c) ‘Look at the mess you just made!’ (d) ‘Some of the pages have been torn out.’`],
+[`<b>Warning (pp. 263–264).</b> Yes/No: ‘I warn you not to come any closer’: (1) does saying it perform a warning? (2) does it describe one? (3) is it performative? Sam: ‘I admit that I took 50p’: (4) performs admitting? (5) describes it? (6) performative? ‘I’m trying to get this box open with a screwdriver’: (7) is it an act of trying? (8) performative?`,
+`<b>P or C (p. 264).</b> (1) ‘I name this ship Hibernia’ (2) ‘I believe in the dictatorship of the Proletariat’ (3) ‘I admit I was hasty’ (4) ‘I think I was wrong’ (5) ‘I hereby inform you that you are sacked’ (6) ‘I give you supper every night’`,
+`<b>SG Q6.</b> Performative or constative? If performative, give the act performed and the act described: (a) ‘I order you to pay the bill.’ (b) ‘I pronounce you man and wife.’ (c) ‘I promise to drop by tomorrow.’ (d) ‘The minister pronounced them man and wife.’ (e) ‘I promised to drop by tomorrow.’ (f) ‘I sweep the floor every Tuesday.’ (g) ‘I believe you were wrong.’`,
+`<b>SG Q10.</b> Why do we call <i>utterances</i> performative rather than sentences or propositions?`],
+[`<b>Performative verbs? (p. 265).</b> (1) apologize (2) authorize (3) argue (4) condemn (5) squeal. Then give three or more performative verbs from public ceremonies.`,
+`<b>Exceptions (p. 266).</b> Underline those with a non-1st-person-singular subject: (1) ‘You are hereby forbidden to leave this room’ (2) ‘All passengers on flight forty-seven are requested to proceed to gate ten’ (3) ‘I suggest that you see a psychiatrist’ (4) ‘This ship is called Titanic’ (5) ‘We thank you for the compliment’`,
+`<b>Hereby (p. 266).</b> Can <i>hereby</i> be inserted? (1) ‘I ( ) give notice that I will lock these doors in sixty seconds’ (2) ‘Listeners are ( ) reminded…’ (3) ‘It ( ) gives me great pleasure to open this building’ (4) ‘I ( ) warn you not to talk to my sister again’ (5) ‘I ( ) believe in God the Father Almighty’`,
+`<b>Odd / not odd (p. 267).</b> (1) I hereby warn you that you will fail (2) They hereby warn her that she will fail (3) I hereby promised him… (4) The management hereby warn customers… (5) Spitting is hereby forbidden (6) I hereby sing`,
+`<b>SG Q7.</b> Which are performative verbs (use <i>hereby</i>)? Use each as a performative, then add three more: declare, warn, think, promise, write, approve, remind, consider.`,
+`<b>SG Q8.</b> What conventions do performative verbs follow? Exceptions? Examples.`,
+`<b>SG Q9.</b> Which are performative? Which are exceptions to the conventions, and why? (a) Students are asked to keep noise to a minimum. (b) You are hereby allowed to enter the vault. (c) You must enter quietly. (d) We apologize for our mistake. (e) I admit that I made a mistake. (f) The text was written by two authors. (g) Wearing hats inside is forbidden.`,
+`<b>SG Q1.</b> Explain: speech acts, act of referring, act of assertion, descriptive fallacy, performative utterance, constative utterance, performative verb.`]
+],
+u25:[
+[`<b>Entry test (p. 303).</b> Define directive act and commissive act; give an example of each; is <i>I promise to fail you if you do not hand in your essay on time</i> literally a promise?`,
+`<b>S or U? (p. 304).</b> (1) Guide: the inscription means <i>Those who enter here will live forever</i> (2) What did you mean by telling me you’d think twice about lending money to Gary? (3) When George says his gun is loaded, he means it as a threat (4) I understand the literal meaning, but can’t see why you say it to me (5) Fred knows what I mean even if I don’t use the right words (6) <i>No head injury is too trivial to ignore</i> means the opposite of what you first think`,
+`<b>SG Q5.</b> What is perhaps the main reason for preferring indirect to direct illocutions?`,
+`<b>SG Q1.</b> Explain: sentence meaning, utterance meaning, propositional content of directive and of commissive, primary illocution indicators.`],
+[`<b>Propositional content (pp. 304–305).</b> Write a declarative for each: (1) ‘I would like you to feed my cat while I’m on holiday’ (2) ‘Forceps!’ (3) ‘Relax!’ (4) ‘Don’t give up!’ (5) Would each declarative carry out the same directive? (6) In general? (7) Is ‘You will…’ polite or impolite?`,
+`<b>Interrogatives (pp. 305–306).</b> Give interrogatives for sentences (1), (3), (4); more or less polite? Do they carry out the same act as the declaratives?`,
+`<b>SG Q2.</b> Express the propositional content as a declarative; same directive illocution? comment on politeness: (a) ‘Put on this sweater.’ (b) ‘Stay over there.’ (c) ‘I’d like you to do something for me.’ (d) ‘You have to stay here.’`,
+`<b>SG Q3.</b> Give interrogatives for each in Q2; same illocution as the declarative? Politeness?`],
+[`<b>Commissive content (p. 306).</b> (1) Who performs the action in a commissive? (2) Can <i>I will give you a piece of gum</i> be the content of an offer? (3) Can any commissive’s content be <i>I will…</i>?`,
+`<b>Assert and question (pp. 306–307).</b> Assertion and question of the content for: (a) Father promising a rubber dinghy when his son can swim (b) Guest offering to wash dishes (c) Soldier volunteering to cover his section’s retreat. Could the assertions / questions be commissive acts?`,
+`<b>SG Q4.</b> Assertion (<i>I will…</i>) then question; equally suitable? (a) Student promising to finish homework (b) Host offering guests a drink (c) General accepting surrender (d) Engineer undertaking a new project`],
+[`<b>Kitchen light (p. 308).</b> ‘Will you turn off the kitchen light?’ (1) direct illocution (2) indirect (3–4) referring expressions (5–6) predicate (7–8) acts of reference/predication (9) past, present or future?`,
+`<b>Speaker and hearer (p. 309).</b> Act; is the speaker referred to; the hearer? (1) ‘I am most grateful to you’ (2) ‘Thank you very much’ (3) ‘Thanks a lot’ (4) ‘Go away’ (5) ‘Please will you pass the sugar’ (6) ‘I hereby undertake to pay all my debts’`,
+`<b>Hello (pp. 309–310).</b> (1) Does <i>I thank you</i> express a proposition with two referring expressions and a two-place predicate? (2) Illocution of ‘Hello’ (3) declarative? (4) a predicate? (5) negative of <i>I thank you</i> (6) negative of Hello? (7) a proposition?`,
+`<b>Hey and Goodbye (p. 310).</b> Illocution of ‘Hey!’ and ‘Goodbye’; propositional analysis reasonable?`,
+`<b>Primary illocution indicators (p. 310).</b> Illocution(s): (1) ‘Bravo!’ (2) ‘Please’ (3) ‘Hi’ (4) ‘Pardon?’ (5) ‘Hooray’ (6) ‘Eh?’`,
+`<b>SG Q6.</b> ‘Can you take out the garbage?’: direct and indirect illocution; referring expressions and predicator; any acts of reference or predication?`,
+`<b>SG Q7.</b> Act, and is the speaker/hearer mentioned? (a) ‘Here’s the book.’ (b) ‘Here’s the book you ordered.’ (c) ‘I appreciate the help.’ (d) ‘Scram!’ (e) ‘We’d like another helping.’`,
+`<b>SG Q8.</b> Act; any referring expressions or predicates? (a) ‘So long.’ (b) ‘Over here!’ (c) ‘What’s up?’ (d) ‘No.’ (e) ‘Ouch!’ (f) ‘Great!’ Add similar utterances.`,
+`<b>SG Q9–Q10.</b> Must the speaker and hearer be referred to for an illocution? Examples. What do <i>bravo, hello, goodbye, hey!</i> have in common, how are they classified, and what non-linguistic behaviour are they like?`]
+],
+u26:[
+[`<b>Entry test (p. 314).</b> Does A entail B? (1) John is a bachelor / John is a man (2) Eliza plays the fiddle / Someone plays a musical instrument (3) I’ve done my homework / I haven’t brushed my teeth (4) Some of the students came / Not all came (5) Mary owns three canaries / Mary owns a canary (6) John picked a tulip / John didn’t pick a rose`,
+`<b>Six students (p. 315).</b> Yes/No: (1) Does <i>some of the students</i> specify a number? (2) Is <i>Some, in fact all, of the students came</i> a contradiction? (3) If it refers to Philip, Ruth, Margaret, does it say anything about the others? (4) Can we conclude anything about the unreferred group? (5) Could they also have come? (6) Could ALL have come? (7) Does <i>Some came</i> entail <i>Not all came</i>?`,
+`<b>Inferences (p. 316).</b> (1) ‘Katie’s father didn’t give her any supper’: conclude Katie got none? (2) Son: ‘I’ve done my homework’: infer he hasn’t brushed his teeth? (3) Entailment? (4) ‘Some of them came’: infer not all? (5) Is that a reasonable inference? (6) Entailment?`,
+`<b>SG Q2.</b> What do entailment and implicature have in common? How do they differ? What does “non-truth-conditional inference” mean?`],
+[`<b>Helpful speaker (p. 316).</b> Does a helpful speaker try to (1) give vacuous answers (2) give what the hearer knows (3) give irrelevant information (4) be easy to understand (5) avoid ambiguity?`,
+`<b>Co-operative, misleading or unhelpful? C/M/U (p. 317).</b> (1) Policeman: ‘Is your father or mother at home?’ Boy (father is in): ‘Either my mother’s gone shopping or she hasn’t’ (2) Warden: ‘Is this your car, sir?’ Motorist: ‘I think it’s going to rain’ (3) Customer: ‘Where could I buy felt-tip pens?’ Shop girl (has them): ‘You could get some at Woolworths’ (4) ‘Who put the ferret in the bathtub?’ ‘Someone put it there’`,
+`<b>True? (p. 317).</b> Although unhelpful, is the second speaker telling the truth in (1)–(4)?`,
+`<b>Which maxim? I / LI / U (p. 318).</b> For (1)–(4) above, is the reply irrelevant, less informative, or unclear?`],
+[`<b>Mary speaks French (p. 318).</b> (1) Does it entail Mary is John’s daughter? (2) In reply to ‘Do any of John’s daughters speak a foreign language?’, may I conclude she is? (3) Do I assume a relevant reply? (4) If she isn’t, is it relevant? (5) Is my reasoning sensible?`,
+`<b>Some came (pp. 319–320).</b> The speaker knows all came. Is (1) ‘Some came’ true (2) ‘All came’ true (3) ‘Some’ as informative as possible (4) ‘All’ (5) Do hearers assume maximal informativeness? (6–7) Reasoning about what he would have said (8) Inferred: not all came?`,
+`<b>Wayne and Sue (p. 320).</b> (1) Which is more direct: ‘We drink’ or ‘We don’t not drink’? (2) Less clear? (3) Wayne’s reasoning? (4) What extra message might Sue convey?`,
+`<b>Salt (p. 321).</b> A: ‘Did you buy salt?’ B: ‘I tried to.’ (1) If bought, would the attempt be assumed? (2) Would mentioning it be more than necessary? (3) A’s reasoning? (4) Is “B did not buy salt” an implicature?`,
+`<b>Give the implicature (p. 321).</b> (1) ‘Do you love me?’ ‘I’m quite fond of you’ (2) ‘Was there a fiddler at the bar?’ ‘A man scraping a bow across a violin’ (3) ‘Do you like my new carpet?’ ‘The wallpaper’s not bad’`,
+`<b>Which maxim? R / I / C (pp. 321–322).</b> (1) ‘My car’s broken down’ / ‘There is a garage round the corner’ (2) ‘What subjects is Jack taking?’ / ‘He’s not taking Linguistics’ (3) ‘Brushed your teeth and tidied your room?’ / ‘I’ve brushed my teeth’ (4) ‘Who was that man?’ / ‘That was my mother’s husband’ (5) ‘Is Betsy in?’ / ‘Her light is on’`,
+`<b>Fill in B (pp. 322–323).</b> Write what B could say to implicate (not entail): (1) ‘Let’s try the new Arab restaurant’ → likely no vegetarian food (2) ‘Meet me at Piccadilly Circus at midnight’ → not safe (3) ‘Do you use your local swimming pool?’ → salt water (4) ‘How much do I owe you now?’ → debts large and complicated`,
+`<b>SG Q3.</b> Give B’s implicature and the maxim flouted: (a) Professor: ‘I will say that you were always neatly dressed, punctual, and unfailingly polite.’ (b) ‘How are you today?’ ‘Lansing is the capital of Michigan.’ (c) ‘I’m not feeling well.’ ‘There’s a hospital across the street.’ (d) ‘What did you think of that movie?’ ‘The costumes were authentic.’ (e) ‘How did you get that car into the dining room?’ ‘I made a left turn out of the kitchen.’ (f) the long answer about painting the living room (g) the long answer about the weather (h) the birthday-cake recipe (i) ‘How do you like my new suit?’ ‘Your shoes look nice.’ (j) ‘Homework done and garbage out?’ ‘I’ve taken out the garbage.’ (k) ‘I may win the lottery.’ ‘There may be people on Mars, too.’`,
+`<b>SG Q4.</b> Write a B that implicates: (a) the store sells expensive merchandise (b) the food there is too fattening (c) the Browns are home when their car is in the driveway (d) B isn’t sure which way to turn (e) B is having trouble in the course`,
+`<b>SG Q1.</b> Explain: inference, entailment, implicature, cancellation, Co-operative Principle, maxims of relevance, informativeness and clarity.`],
+[`<b>Cancelling (p. 323).</b> (1) Does ‘Some of my friends are linguists’ normally implicate not all are? (2) Cancelled by ‘…in fact, all of my friends are linguists’? (3) Is <i>Some, in fact all…</i> a contradiction? (4) Teacher: ‘The students who answered section A have passed’: implicature that others failed? (5) Write a cancelling continuation. (6) Is “…just as the students who did not answer those questions” a contradiction?`,
+`<b>SG Q5.</b> Does <i>Most birds are on the lawn</i> entail or only implicate <i>Many birds are on the lawn</i>? Use the cancellation test on <i>Most birds are on the lawn, but in fact there are not many</i>. What about <i>most</i> and <i>many</i> affects your judgement?`,
+`<b>SG Q6.</b> A: ‘I may win the lottery for $83 million.’ B: ‘There may be people on Mars, too.’ A: ‘What are you, some kind of astronomer?’ What effect does A’s retort have on B’s implicature?`]
+]};
+const KT={
+u9:['sense','sense property','reference vs sense','analytic','synthetic','contradictory','imagination test','stereotype','denial test'],
+u10:['synonymy','near-synonym','register','complementary opposites','gradable opposites','converses','directional opposites','‘not’ test'],
+u11:['hyponymy','superordinate','co-hyponyms','incompatibility','taxonomy','meronymy','part vs kind','entailment direction'],
+u27:['literal meaning','non-literal meaning','idiom','frozen form','metaphor','source and target','dead metaphor','metonymy','similarity vs association'],
+u2:['utterance','sentence','proposition','declarative','interrogative','imperative','propositional content','assert vs mention'],
+u21:['speech act','act of referring','act of assertion','descriptive fallacy','performative','constative','performative verb','hereby test'],
+u25:['sentence meaning','utterance meaning','propositional content (directive)','propositional content (commissive)','primary illocution indicators','politeness'],
+u26:['inference','entailment','implicature','cancellation','Co-operative Principle','maxim of relevance','maxim of informativeness','maxim of clarity']};
+const SEC=[{id:'sem',n:'Semantics',ids:['u9','u10','u11','u27']},{id:'prag',n:'Pragmatics',ids:['u2','u21','u25','u26']}];
+const secOf=id=>(SEC.find(z=>z.ids.includes(id))||SEC[1]).id,secU=sid=>SEC.find(z=>z.id===sid).ids.map(i=>U.find(x=>x.id===i)).filter(Boolean);
+const LS='prag-answers-v1',$=id=>document.getElementById(id);
+let A={},ts=0,cur={s:'prag',u:'u2',v:'theory'},D=null,saveT,dbT;
+try{const s=JSON.parse(localStorage.getItem(LS)||'{}');A=s.a||{};ts=s.ts||0}catch(e){}
+const keys=u=>X[u.id].flatMap((t,ti)=>t.map((_,ei)=>u.id+'-'+ti+'-'+ei));
+const done=u=>keys(u).filter(k=>(A[k]||'').trim()).length;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function prog(){U.forEach(u=>{const b=$('p-'+u.id);if(b)b.textContent=done(u)+'/'+keys(u).length})}
+function persist(){ts=Date.now();try{localStorage.setItem(LS,JSON.stringify({a:A,ts}))}catch(e){}
+ $('st').textContent='Saved ✓ '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ clearTimeout(dbT);dbT=setTimeout(()=>{if(D)D.set({v:JSON.stringify({a:A,ts})}).catch(()=>{})},800)}
+function go(u,v,a){location.hash=u+'-'+v;if(a)setTimeout(()=>{const e=$(a);if(e){if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView({behavior:'smooth'})}},60)}
+function parseEx(html){
+  const m=html.match(/^<b>([\s\S]*?)<\/b>\s*([\s\S]*)$/);
+  let title=m?m[1]:'',body=m?m[2]:html,pg='',kind='bk';
+  title=title.replace(/\s*\((pp?\.\s*[^)]*)\)\.?\s*$/,(_,p)=>{pg=p;return ''}).replace(/\.\s*$/,'').trim();
+  if(/^Practice:\s/.test(title)){kind='pr';title=title.replace(/^Practice:\s*/,'')}
+  if(/^SG\s/.test(title)){
+    kind='sg';
+    const lab=title.replace(/^SG\s+/,'');
+    const plural=/[–]|\sand\s/.test(lab);
+    title=(plural?'Questions ':'Question ')+lab.replace(/Q/g,'');
+  }
+  const re=/(?<!\band\s)\((\d+(?:–\d+)?|[a-z])\)(?!\s*[–:,;])(?!\s+(?:above|and)\b)/g;
+  const mk=[];let r;
+  while((r=re.exec(body)))mk.push({m:r[1],i:r.index,e:r.index+r[0].length});
+  const isL=x=>/^[a-z]$/.test(x.m);
+  // letters first, numbers later => letters are part of the prompt
+  let first=0;
+  if(mk.length&&isL(mk[0])){const d=mk.findIndex(x=>!isL(x));if(d>0)first=d}
+  const use=mk.slice(first);
+  if(use.length<2)return{title,pg,kind,intro:body.trim(),items:[]};
+  const intro=body.slice(0,use[0].i).trim();
+  const items=[];
+  use.forEach((x,j)=>{
+    const t=body.slice(x.e,j+1<use.length?use[j+1].i:body.length).trim();
+    const last=items[items.length-1];
+    if(isL(x)&&last&&!isL(last))last.subs.push({m:x.m,t});
+    else items.push({m:x.m,t,subs:[]});
+  });
+  // empty item (e.g. a bare range at the end): fold into the previous one
+  while(items.length>1&&!items[items.length-1].t){const x=items.pop();items[items.length-1].t+=' ('+x.m+')'}
+  // an item that ends with a new context line ("Sam: ‘…’:") starts a new group
+  for(let j=0;j<items.length-1;j++){const g=items[j].t.match(/^([\s\S]*?[?.!])\s+([A-Z‘][^?]*:)$/);
+    if(g){items[j].t=g[1];items.splice(j+1,0,{head:g[2]});j++}}
+  // trailing instruction glued to last item
+  const L=items[items.length-1];if(L.head)return{title,pg,kind,intro,items,outro:''};const tgt=L.subs.length?L.subs[L.subs.length-1]:L;
+  const tm=tgt.t.match(/^([\s\S]*?[’.?!])\s+((?:Then|Which|Why|How|What|Does|Do|Is|Could|Can|Give|Write|Explain|Name|Same|Must|Are|Also|Say|State|Underline)\b[\s\S]*)$/);
+  let outro='';
+  if(tm){tgt.t=tm[1];outro=tm[2]}
+  return{title,pg,kind,intro,items,outro};
+}
+
+
+function hl(s){return s.replace(/‘(.+?)’(?![\p{L}\p{N}])/gu,'<span class="u">‘$1’</span>')}
+function exCard(u,ti,ei,n,html){
+ const p=parseEx(html),k=u.id+'-'+ti+'-'+ei,v=A[k]||'';
+ const li=it=>it.head?`<li class="gh">${hl(it.head)}</li>`:`<li><span class="mk">${it.m}</span><div class="it">${hl(it.t)}${it.subs&&it.subs.length?`<ul class="subl">${it.subs.map(s=>`<li><span class="mk">${s.m}</span><div class="it">${hl(s.t)}</div></li>`).join('')}</ul>`:''}</div></li>`;
+ return `<article class="ex${v.trim()?' done':''}" data-ek="${k}"><div class="num"><span class="nn">${n}</span><span class="ck">✓</span></div><div class="exb">
+ <div class="eh"><h4>${p.title}</h4><span class="chip ${p.kind}">${p.kind==='sg'?'Study guide':p.kind==='pr'?'Practice':'Book exercise'}</span>${p.pg?`<span class="pg">${p.pg}</span>`:''}</div>
+ ${p.intro?`<p class="pr">${hl(p.intro)}</p>`:''}${p.items.length?`<ul class="its">${p.items.map(li).join('')}</ul>`:''}${p.outro?`<p class="pr after">${hl(p.outro)}</p>`:''}
+ <label class="ans"><span>Your answer</span><textarea data-k="${k}" rows="3" placeholder="Type your answer here…">${esc(v)}</textarea></label></div></article>`}
+function exView(u){
+ const total=keys(u).length;let n=0,all=0;
+ const tops=X[u.id].map((t,ti)=>{
+  const dn=t.filter((_,ei)=>(A[u.id+'-'+ti+'-'+ei]||'').trim()).length;all+=dn;
+  const cards=t.map((e,ei)=>{n++;return exCard(u,ti,ei,n,e)}).join('');
+  return `<details class="topic${dn===t.length?' all':''}" id="x-${ti}" open><summary><span class="tn">${ti+1}</span><span class="tt">${u.rows[ti].h}</span><span class="tp"><span class="bar"><i style="width:${dn/t.length*100}%"></i></span><span class="cnt">${dn}/${t.length}</span></span><button class="lnk" onclick="event.preventDefault();event.stopPropagation();go('${u.id}','theory','t${ti}')">📖 Theory</button><span class="chev"></span></summary><div class="exs">${cards}</div></details>`}).join('');
+ const jump=X[u.id].map((_,ti)=>`<a href="#" onclick="event.preventDefault();go('${u.id}','ex','x-${ti}')"><b>${ti+1}</b>${u.rows[ti].h}</a>`).join('');
+ return `<div class="sum"><div class="big"><b id="sumn">${all}</b><span>of ${total} answered</span></div><span class="bar"><i id="sumbar" style="width:${total?all/total*100:0}%"></i></span>
+ <p class="hint">Type your answer in the box under each exercise. It saves automatically. Tap a topic to fold it away, or jump to one:</p><div class="jump">${jump}</div></div>`+tops}
+function grow(t){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,76)+'px'}
+function refreshEx(){
+ if(cur.v!=='ex')return;let tot=0;const cards=document.querySelectorAll('.ex');
+ cards.forEach(a=>a.classList.toggle('done',!!(A[a.dataset.ek]||'').trim()));
+ document.querySelectorAll('.topic').forEach(d=>{const ex=d.querySelectorAll('.ex');const c=d.querySelectorAll('.ex.done').length;tot+=c;
+  d.querySelector('.cnt').textContent=c+'/'+ex.length;d.querySelector('.bar i').style.width=(ex.length?c/ex.length*100:0)+'%';d.classList.toggle('all',c===ex.length&&c>0)});
+ const sn=$('sumn');if(sn){sn.textContent=tot;$('sumbar').style.width=(cards.length?tot/cards.length*100:0)+'%'}}
+function render(){
+ const u=U.find(x=>x.id===cur.u),main=$('main'),nav=$('nav');
+ const sw=`<div class="secs">${SEC.map(z=>{const n=secU(z.id).length;return `<button class="sec${z.id===cur.s?' on':''}" onclick="goS('${z.id}')">${z.n}<small>${n?n+' unit'+(n==1?'':'s'):'Units '+z.ids.map(i=>i.slice(1)).join(', ')}</small></button>`}).join('')}</div>`;
+ if(!secU(cur.s).length){
+  nav.innerHTML=sw+SEC.find(z=>z.id===cur.s).ids.map(i=>`<span class="tab off" style="--c:var(--c${i.slice(1)})">Unit ${i.slice(1)}</span>`).join('');
+  main.innerHTML=`<div class="card" style="--c:var(--c9);margin-top:16px"><h3>These units aren’t in this file yet</h3><p style="margin:0">${SEC.find(z=>z.id===cur.s).n} (Units ${SEC.find(z=>z.id===cur.s).ids.map(i=>i.slice(1)).join(', ')}) will get the same Theory and Exercises pages as the other section.</p></div>`;
+  $('tools').style.display='none';fit();return}
+ nav.innerHTML=sw+secU(cur.s).map(x=>`<button class="tab${x.id===cur.u?' on':''}" style="--c:var(${x.c})" onclick="go('${x.id}','${cur.v}')">${x.n}<small id="p-${x.id}"></small></button>`).join('')+SEC.find(z=>z.id===cur.s).ids.filter(i=>!U.some(x=>x.id===i)).map(i=>`<span class="tab off" style="--c:var(--c${i.slice(1)})" title="Not in this file yet">Unit ${i.slice(1)}</span>`).join('');
+ const sec=document.createElement('section');sec.style.setProperty('--c','var('+u.c+')');
+ let h=`<div class="uh"><span class="n">${u.n}</span><h2>${u.t}</h2><small>${u.pg}</small></div>
+ <div class="seg"><button class="${cur.v==='theory'?'on':''}" onclick="go('${u.id}','theory')">📖 Theory</button><button class="${cur.v==='ex'?'on':''}" onclick="go('${u.id}','ex')">✏️ Exercises (${keys(u).length})</button></div>`;
+ if(cur.v==='theory'){
+  h+=`<div class="road">${u.rows.map((r,i)=>`<a href="#" onclick="event.preventDefault();$('t${i}').scrollIntoView({behavior:'smooth'})"><b>${i+1}</b> ${r.h}</a>`).join('<span>→</span>')}</div>`;
+  h+=u.rows.map((r,i)=>`<div class="card k" id="t${i}"><span class="tag">Topic ${i+1} of ${u.rows.length}${r.p?' · '+r.p:''}</span><h3>${r.h}</h3>${r.k}
+  <button class="lnk" onclick="go('${u.id}','ex','x-${i}')">Practise this topic →</button></div>`).join('');
+  h+=`<div class="card"><span class="tag">Checklist</span><h3>Terms you should be able to explain</h3><div class="chips">${KT[u.id].map(t=>`<span>${t}</span>`).join('')}</div></div>`;
+ }else{
+  h+=exView(u);
+ }
+ sec.innerHTML=h;main.innerHTML='';main.appendChild(sec);prog();
+ main.querySelectorAll('textarea').forEach(t=>{grow(t);t.addEventListener('input',()=>{A[t.dataset.k]=t.value;grow(t);prog();refreshEx();clearTimeout(saveT);saveT=setTimeout(persist,400)})});
+ $('tools').style.display=cur.v==='ex'?'flex':'none';fit();
+}
+function fit(){const n=$('nav'),t=$('tools');t.style.top='calc(env(safe-area-inset-top,0px) + '+n.offsetHeight+'px)';document.documentElement.style.scrollPaddingTop=(n.offsetHeight+(t.style.display==='none'?0:t.offsetHeight)+10)+'px'}
+window.addEventListener('resize',fit);
+function goS(sid){cur.s=sid;const us=secU(sid);if(us.length)go(us[0].id,cur.v);else{location.hash=sid;route()}}
+function route(){const h=location.hash||'',m=h.match(/^#(u\d+)-(theory|ex)$/),m2=h.match(/^#(sem|prag)$/);
+ if(m&&U.some(x=>x.id===m[1])){cur={s:secOf(m[1]),u:m[1],v:m[2]}}else if(m2){cur.s=m2[1];const us=secU(m2[1]);if(us.length)cur.u=us[0].id}
+ render();if(!h.includes('-'))window.scrollTo(0,0)}
+function allText(){let o='';U.forEach(u=>{let n=0;X[u.id].forEach((t,ti)=>t.forEach((_,ei)=>{n++;const a=(A[u.id+'-'+ti+'-'+ei]||'').trim();if(a)o+=u.n+' · Topic '+(ti+1)+' · Exercise '+n+'\n'+a+'\n\n'}))});return o||'(no answers yet)'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(allText());$('st').textContent='Copied ✓'}catch(e){$('st').textContent='Copy blocked: use Download'}};
+$('dl').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'semantics-answers.txt',data:allText()})}catch(e){$('st').textContent='Download unavailable here: use Copy'}};
+$('clr').onclick=()=>{if(confirm('Clear ALL your saved answers?')){A={};persist();render()}};
+window.addEventListener('hashchange',route);route();
+(async()=>{try{const us=await claude.use('user'),db=await claude.use('db');if(!us||!db)return;const id=await us.id();if(!id)return;
+ const ref=db.doc('data/users/'+id+'/answers/all');D=ref;const s=await ref.get();
+ if(s.exists){const r=JSON.parse(s.data().v);if(r.ts>ts){A=r.a||{};ts=r.ts;try{localStorage.setItem(LS,JSON.stringify({a:A,ts}))}catch(e){}render()}}
+ else if(Object.keys(A).length)ref.set({v:JSON.stringify({a:A,ts})}).catch(()=>{});
+ $('st').textContent='Synced to your account ✓'}catch(e){}})();
+
+</script>
+</body>
+</html>
